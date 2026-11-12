@@ -19,7 +19,6 @@
   text-align: center;
   box-sizing: border-box;
 
-  /* Borde exclusivo del dueño */
   border: 2px solid #d6b84b;
   border-radius: 14px;
   box-shadow: 0 0 15px rgba(214, 184, 75, 0.12);
@@ -117,7 +116,7 @@
   color: #eab308;
 }
 
-/* CELULARES */
+
 
 @media (max-width: 480px) {
   .dueno-login {

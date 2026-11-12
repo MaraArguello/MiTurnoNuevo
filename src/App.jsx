@@ -169,35 +169,126 @@ function App() {
     );
   }
 
-  if (pantalla === "reserva") {
-    return (
-      <div className="pagina">
-        <div className="logo-reserva">
-          <img
-            src="/img/logo.png"
-            alt="MiTurno"
-            className="logo-imagen"
-          />
-        </div>
+  if (pantalla === "puntos") {
+  return (
+    <div className="pagina-puntos">
+      <header className="encabezado-puntos">
+        <img src="/img/logo.png" alt="MiTurno" />
 
-        <main className="contenido">
-          {turnoConfirmado ? (
-            <section className="confirmacion">
-              <h2>¡Turno solicitado!</h2>
-              <p>Estos son los datos de tu reserva:</p>
+        <button onClick={() => setPantalla("inicio")}>
+          Inicio
+        </button>
+      </header>
 
-              <div className="tarjeta-confirmacion">
-                <p><strong>Nombre:</strong> {turnoConfirmado.nombre}</p>
-                <p><strong>Servicio:</strong> {turnoConfirmado.servicio}</p>
-                <p><strong>Fecha:</strong> {turnoConfirmado.fecha}</p>
-                <p><strong>Horario:</strong> {turnoConfirmado.horario}</p>
-              </div>
+      <main className="contenido-puntos">
+        <h2>Tus Puntos</h2>
 
-              <button className="boton" onClick={solicitarOtroTurno}>
-                Solicitar otro turno
+        <section className="tarjeta-puntos">
+          <h3>300</h3>
+          <p>Puntos</p>
+
+          <div className="barra-progreso">
+            <div className="progreso-actual"></div>
+          </div>
+
+          <span>300/800</span>
+        </section>
+
+        <section className="seccion-recompensas">
+          <h3>Recompensas</h3>
+
+          <div className="grilla-recompensas">
+            <article className="tarjeta-recompensa">
+              <span>100 puntos</span>
+              <h4>-15%</h4>
+              <button onClick={() => alert("El canje estará disponible próximamente.")}>
+                Canjear
               </button>
-            </section>
-          ) : (
+            </article>
+
+            <article className="tarjeta-recompensa">
+              <span>400 puntos</span>
+              <h4>-50%</h4>
+              <button
+                disabled
+                onClick={() => alert("Todavía no tenés suficientes puntos.")}
+              >
+                Canjear
+              </button>
+            </article>
+
+            <article className="tarjeta-recompensa">
+              <span>800 puntos</span>
+              <h4>-100%</h4>
+              <button
+                disabled
+                onClick={() => alert("Todavía no tenés suficientes puntos.")}
+              >
+                Canjear
+              </button>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+if (pantalla === "reserva") {
+  return (
+    <>
+      {turnoConfirmado ? (
+        <div className="confirmacion-pagina">
+          <section className="confirmacion">
+            <img
+              src="/img/logo.png"
+              alt="MiTurno"
+              className="logo-imagen"
+            />
+
+            <h2>¡Turno solicitado!</h2>
+
+            <p className="texto-confirmacion">
+              Estos son los datos de tu reserva:
+            </p>
+
+            <div className="tarjeta-confirmacion">
+              <p>
+                <strong>Nombre:</strong> {turnoConfirmado.nombre}
+              </p>
+
+              <p>
+                <strong>Servicio:</strong> {turnoConfirmado.servicio}
+              </p>
+
+              <p>
+                <strong>Fecha:</strong> {turnoConfirmado.fecha}
+              </p>
+
+              <p>
+                <strong>Horario:</strong> {turnoConfirmado.horario}
+              </p>
+            </div>
+
+            <button
+              className="boton-confirmacion"
+              onClick={solicitarOtroTurno}
+            >
+              Solicitar otro turno
+            </button>
+          </section>
+        </div>
+      ) : (
+        <div className="pagina">
+          <div className="logo-reserva">
+            <img
+              src="/img/logo.png"
+              alt="MiTurno"
+              className="logo-imagen"
+            />
+          </div>
+
+          <main className="contenido">
             <form
               id="reservar"
               className="reserva-cliente"
@@ -296,11 +387,13 @@ function App() {
                 Volver al inicio
               </button>
             </form>
-          )}
-        </main>
-      </div>
-    );
-  }
+          </main>
+        </div>
+      )}
+    </>
+  );
+}
+
 
   
   return (
@@ -352,7 +445,7 @@ function App() {
             {[1, 2, 3, 4, 5, 6].map((numero) => (
               <img
                 key={numero}
-                src={`/img/${numero}.jpg`}
+                src={`/img/galeria/${numero}.jpg`}
                 alt={`Corte ${numero}`}
               />
             ))}

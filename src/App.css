@@ -443,8 +443,13 @@ nav a:hover {
   }
 
   .galeria img {
-    height: 180px;
-  }
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+  border-radius: 10px;
+}
 
   .contenido {
     padding: 20px 6% 40px;
@@ -471,5 +476,318 @@ nav a:hover {
 
   .portada {
     min-height: 450px;
+  }
+}
+
+
+/* CONFIRMACION DEL TURNO */
+
+.confirmacion-pagina {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: #171717;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  box-sizing: border-box;
+}
+
+.confirmacion {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+  padding: 35px 25px;
+  text-align: center;
+  box-sizing: border-box;
+
+  border: 2px solid #d6b84b;
+  border-radius: 14px;
+  box-shadow: 0 0 15px rgba(214, 184, 75, 0.12);
+}
+
+.confirmacion .logo-imagen {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  border-radius: 50%;
+  margin-bottom: 25px;
+}
+
+.confirmacion h2 {
+  color: #d6b84b;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.texto-confirmacion {
+  color: #ffffff;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.tarjeta-confirmacion {
+  background: #292929;
+  border: 1px solid #444444;
+  border-radius: 7px;
+  padding: 18px;
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+.tarjeta-confirmacion p {
+  color: #ffffff;
+  font-size: 14px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.tarjeta-confirmacion p:last-child {
+  margin-bottom: 0;
+}
+
+.tarjeta-confirmacion strong {
+  color: #d6b84b;
+}
+
+.boton-confirmacion {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  padding: 13px 22px;
+  background: #d6b84b;
+  color: #111111;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.boton-confirmacion:hover {
+  background: #f0d36a;
+  transform: translateY(-2px);
+}
+
+/* CELULARES */
+
+@media (max-width: 480px) {
+  .confirmacion-pagina {
+    padding: 30px 20px;
+  }
+
+  .confirmacion {
+    padding: 30px 18px;
+  }
+
+  .confirmacion .logo-imagen {
+    width: 90px;
+    height: 90px;
+  }
+
+  .confirmacion h2 {
+    font-size: 21px;
+  }
+}
+
+
+
+
+
+/* MIS PUNTOS */
+
+.pagina-puntos {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: #171717;
+  color: #ffffff;
+  padding: 35px 7%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ENCABEZADO */
+
+.encabezado-puntos {
+  width: 100%;
+  margin: 0 auto 55px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.encabezado-puntos img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.encabezado-puntos button {
+  background: #e5ae16;
+  color: #111111;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 28px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* CONTENIDO */
+
+.contenido-puntos {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.contenido-puntos > h2 {
+  font-size: clamp(23px, 2.5vw, 32px);
+  margin-bottom: 25px;
+}
+
+/* TARJETA DE PUNTOS */
+
+.tarjeta-puntos {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #333333;
+  border-radius: 12px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.tarjeta-puntos h3 {
+  font-size: 40px;
+  margin: 0;
+}
+
+.tarjeta-puntos p {
+  font-size: 16px;
+  margin: 0 0 15px;
+}
+
+.barra-progreso {
+  width: 100%;
+  height: 20px;
+  background: #000000;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 9px;
+}
+
+.progreso-actual {
+  width: 37.5%;
+  height: 100%;
+  background: #e5ae16;
+  border-radius: 20px;
+}
+
+.tarjeta-puntos span {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* RECOMPENSAS */
+
+.seccion-recompensas {
+  width: 100%;
+  margin-top: 65px;
+}
+
+.seccion-recompensas > h3 {
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.grilla-recompensas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.tarjeta-recompensa {
+  background: #333333;
+  border: 1px solid #444444;
+  border-radius: 10px;
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 180px;
+}
+
+.tarjeta-recompensa span {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.tarjeta-recompensa h4 {
+  font-size: 25px;
+  margin: 20px 0;
+}
+
+.tarjeta-recompensa button {
+  background: #e5ae16;
+  color: #111111;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 22px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.tarjeta-recompensa button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+  .pagina-puntos {
+    padding: 30px 5%;
+  }
+
+  .grilla-recompensas {
+    gap: 15px;
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+  .grilla-recompensas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tarjeta-recompensa {
+    min-width: 0;
+    min-height: 135px;
+    padding: 15px 5px;
+  }
+
+  .tarjeta-recompensa span {
+    font-size: 10px;
+  }
+
+  .tarjeta-recompensa h4 {
+    font-size: 17px;
+  }
+
+  .tarjeta-recompensa button {
+    padding: 7px 8px;
+    font-size: 10px;
   }
 }

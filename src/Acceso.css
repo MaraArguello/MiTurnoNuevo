@@ -15,7 +15,12 @@
   width: 100%;
   max-width: 430px;
   margin: auto;
+  padding: 35px 25px;
   text-align: center;
+  box-sizing: border-box;
+  border: 2px solid #d6b84b;
+  border-radius: 14px;
+  box-shadow: 0 0 15px rgba(214, 184, 75, 0.12);
 }
 
 .logo-imagen {
@@ -33,9 +38,10 @@
 }
 
 .texto-acceso {
-  color: #ffffff;
+  color: #d6b84b;
   font-size: 15px;
   margin-bottom: 25px;
+  font-weight: bold;
 }
 
 .pestanas-acceso {
@@ -56,7 +62,7 @@
 }
 
 .pestanas-acceso button.activa {
-  background: #eab308;
+  background: #d6b84b;
   color: #111111;
 }
 
@@ -75,6 +81,12 @@
   border-radius: 7px;
   padding: 0 13px;
   height: 52px;
+  box-sizing: border-box;
+}
+
+.campo-acceso:focus-within,
+.campos-dobles label:focus-within {
+  border-color: #d6b84b;
 }
 
 .campo-acceso span,
@@ -87,6 +99,7 @@
 .campo-acceso input,
 .campos-dobles input {
   width: 100%;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
@@ -98,6 +111,8 @@
 .campos-dobles input::placeholder {
   color: #cccccc;
 }
+
+
 
 .campos-dobles {
   display: grid;
@@ -116,20 +131,33 @@
 }
 
 .campos-dobles input {
-  min-width: 0;
   font-size: 12px;
 }
 
 .boton-acceso {
   display: block;
-  width: fit-content;
-  min-width: 150px;
+  width: 100%;
   margin: 8px auto 0;
   padding: 13px 22px;
+  background: #d6b84b;
+  color: #111111;
   border: none;
   border-radius: 7px;
   font-size: 14px;
+  font-weight: bold;
   cursor: pointer;
+  transition: 0.2s;
+}
+
+.boton-acceso:hover {
+  background: #f0d36a;
+  transform: translateY(-2px);
+}
+
+.boton-acceso:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .volver-acceso {
@@ -142,17 +170,29 @@
 }
 
 .volver-acceso:hover {
-  color: #eab308;
+  color: #d6b84b;
 }
+
+.mensaje-exito {
+  color: #22c55e;
+  font-size: 14px;
+}
+
+.mensaje-error {
+  color: #ef4444;
+  font-size: 14px;
+}
+
+/* CELULARES */
 
 @media (max-width: 480px) {
   .acceso {
     padding: 30px 20px;
-    align-items: center;
   }
 
   .acceso-caja {
     max-width: 100%;
+    padding: 30px 18px;
   }
 
   .logo-imagen {
@@ -162,10 +202,6 @@
 
   .acceso-caja h2 {
     font-size: 21px;
-  }
-
-  .campos-dobles {
-    gap: 8px;
   }
 }
 

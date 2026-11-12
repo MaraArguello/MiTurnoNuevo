@@ -7,6 +7,7 @@ function Acceso({ alIngresar, volver }) {
   const [mensaje, setMensaje] = useState("");
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
+  const [mostrarPassword, setMostrarPassword] = useState(false);
 
   async function manejarEnvio(e) {
     e.preventDefault();
@@ -33,7 +34,7 @@ function Acceso({ alIngresar, volver }) {
 
     try {
       const respuesta = await fetch(
-        `http://localhost:3001${ruta}`,
+        `http://127.0.0.1:3001${ruta}`,
         {
           method: "POST",
           headers: {
@@ -54,11 +55,11 @@ function Acceso({ alIngresar, volver }) {
         setMensaje("¡Cuenta creada! Ahora podés iniciar sesión.");
         setModo("login");
         e.target.reset();
-      }  else {
-  localStorage.setItem("token", resultado.token);
-  setMensaje("¡Bienvenido!");
-  alIngresar(resultado.usuario);
-}
+      } else {
+        localStorage.setItem("token", resultado.token);
+        setMensaje("¡Bienvenido!");
+        alIngresar(resultado.usuario);
+      }
     } catch (error) {
       console.error(error);
       setError("No se pudo conectar con el servidor.");
@@ -71,6 +72,7 @@ function Acceso({ alIngresar, volver }) {
     setModo(nuevoModo);
     setMensaje("");
     setError("");
+    setMostrarPassword(false);
   }
 
   return (
@@ -83,7 +85,7 @@ function Acceso({ alIngresar, volver }) {
         />
 
         <h2>
-          {modo === "login" ? "Bienvenido" : "Crea una cuenta"}
+          {modo === "login" ? "Bienvenido a MiTurno" : "Crea una cuenta"}
         </h2>
 
         <p className="texto-acceso">
@@ -148,7 +150,7 @@ function Acceso({ alIngresar, volver }) {
           <label className="campo-acceso">
             <span>🔒</span>
             <input
-              type="password"
+              type={mostrarPassword ? "text" : "password"}
               name="password"
               placeholder="Contraseña"
               minLength={6}
@@ -157,11 +159,11 @@ function Acceso({ alIngresar, volver }) {
           </label>
 
           {mensaje && (
-            <p style={{ color: "#22c55e" }}>{mensaje}</p>
+            <p className="mensaje-exito">{mensaje}</p>
           )}
 
           {error && (
-            <p style={{ color: "#ef4444" }}>{error}</p>
+            <p className="mensaje-error">{error}</p>
           )}
 
           <button

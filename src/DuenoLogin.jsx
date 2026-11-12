@@ -38,7 +38,7 @@ function DuenoLogin({ alVolver, alIngresar }) {
             <input
               type="email"
               name="email"
-              placeholder="Correo electrónico"
+              placeholder="Email"
               required
             />
           </label>
@@ -49,6 +49,7 @@ function DuenoLogin({ alVolver, alIngresar }) {
               type="password"
               name="password"
               placeholder="Contraseña"
+              minLength={6}
               required
             />
           </label>
