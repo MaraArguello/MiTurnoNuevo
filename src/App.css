@@ -22,7 +22,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 7%;
+  padding: 10px 25px;
   background: #111111;
   border-bottom: 1px solid #292929;
   gap: 25px;
@@ -31,20 +31,17 @@ body {
 .logo {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   flex-shrink: 0;
 }
 
 .logo img {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-}
-
-.logo img {
+  display: block;
   width: 65px;
   height: 65px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
 }
 
 nav {
@@ -112,7 +109,6 @@ nav a:hover {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-
   display: flex;
   align-items: center;
   padding: 60px;
@@ -220,7 +216,7 @@ nav a:hover {
 .galeria img {
   display: block;
   width: 100%;
-  height: 240px;
+  height: 250px;
   object-fit: cover;
   border-radius: 10px;
   border: 1px solid #333333;
@@ -242,6 +238,7 @@ nav a:hover {
   flex-direction: column;
   gap: 13px;
 }
+
 .logo-reserva {
   text-align: center;
   padding-top: 35px;
@@ -348,7 +345,6 @@ nav a:hover {
   margin-top: -5px;
 }
 
-
 /* UBICACIÓN */
 
 .texto-ubicacion {
@@ -360,12 +356,14 @@ nav a:hover {
   grid-template-columns: 0.85fr 1.15fr;
   gap: 22px;
   margin-top: 25px;
+  align-items: stretch;
 }
 
 .datos-ubicacion {
   display: flex;
   flex-direction: column;
   gap: 15px;
+  height: 100%;
 }
 
 .tarjeta-ubicacion {
@@ -408,16 +406,23 @@ nav a:hover {
 }
 
 .mapa {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
   overflow: hidden;
   border: 1px solid #333333;
   border-radius: 10px;
-  min-height: 300px;
 }
 
 .mapa iframe {
   display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  border: 0;
 }
 
+/* RESPONSIVE */
 
 @media (max-width: 750px) {
   .barra {
@@ -443,13 +448,13 @@ nav a:hover {
   }
 
   .galeria img {
-  width: 85%;
-  height: 85%;
-  object-fit: contain;
-  display: block;
-  margin: auto;
-  border-radius: 10px;
-}
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+    border-radius: 10px;
+  }
 
   .contenido {
     padding: 20px 6% 40px;
@@ -459,8 +464,16 @@ nav a:hover {
     grid-template-columns: 1fr;
   }
 
-  .mapa iframe {
+  .mapa {
+    width: 100%;
     height: 300px;
+    min-height: 300px;
+  }
+
+  .mapa iframe {
+    width: 100%;
+    height: 300px;
+    min-height: 300px;
   }
 }
 
@@ -470,15 +483,14 @@ nav a:hover {
   }
 
   .logo img {
-    width: 55px;
-    height: 55px;
-  }
+  width: 55px;
+  height: 55px;
+}
 
   .portada {
     min-height: 450px;
   }
 }
-
 
 /* CONFIRMACION DEL TURNO */
 
@@ -501,7 +513,6 @@ nav a:hover {
   padding: 35px 25px;
   text-align: center;
   box-sizing: border-box;
-
   border: 2px solid #d6b84b;
   border-radius: 14px;
   box-shadow: 0 0 15px rgba(214, 184, 75, 0.12);
@@ -591,10 +602,6 @@ nav a:hover {
     font-size: 21px;
   }
 }
-
-
-
-
 
 /* MIS PUNTOS */
 

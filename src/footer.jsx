@@ -7,8 +7,8 @@ function Footer() {
       <div className="footer-contenido">
 
         <div className="footer-marca">
-          <img src="/img/logob.png" alt="Bellux Barber" />
-          <h2>BELLUX BARBER</h2>
+          <img src="/img/Nexo.png" alt="Nexo Barber" />
+          <h2>NEXO BARBER</h2>
           <p>Estilo y precisión en cada corte.</p>
         </div>
 
@@ -29,7 +29,7 @@ function Footer() {
       </div>
 
       <div className="footer-inferior">
-        <p>© {new Date().getFullYear()} Bellux Barber. Todos los derechos reservados.</p>
+        <p>© {new Date().getFullYear()} Nexo Barber. Todos los derechos reservados.</p>
         <span>Diseñado para destacar tu estilo.</span>
       </div>
     </footer>

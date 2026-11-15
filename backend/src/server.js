@@ -15,6 +15,8 @@ app.get("/", (req, res) => {
 
 app.use("/api/turnos", require("./routes/turnos"));
 app.use("/api/auth", require("./routes/auth"));
+app.use("/api/duenos", require("./routes/duenos"));
+app.use("/api/servicios", require("./routes/servicios"));
 
 app.listen(PORT, () => {
   console.log(`Servidor de MiTurno iniciado en http://localhost:${PORT}`);
